@@ -1,4 +1,4 @@
-https://code.earthengine.google.com/7178baaa0c2186e49b1f73b2cdcea551?authuser=1
+https://code.earthengine.google.com/67ab2e84dd260ac6baa02ae234a822e1?authuser=1
 
 https://code.earthengine.google.com/?accept_repo=users/promiseadebayo24/KanoRiverProject
 
