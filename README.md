@@ -149,7 +149,7 @@ Open `kano_river_irrigation.ipynb` in Google Colab with an Earth Engine account.
 | `confusion_matrices.png` | Random forest confusion matrices |
 | `label_check_run7.png` | Run 7 sample layout and NDVI by class |
 | `embedding_ndvi_run7.png` | Dry-season NDVI predicted from the embeddings |
-| `map_alphaearth_run7.jpg`, `corrected/map_sentinel2_run7.png` | Classified maps |
+| `map_alphaearth_run7.jpg`, `map_sentinel2_run7.png` | Classified maps |
 | `relabel_helper.js` | Code Editor script for labelling from NDVI time series |
 
 ## Attribution
