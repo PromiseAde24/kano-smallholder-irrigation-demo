@@ -26,7 +26,7 @@ No, not in this test. On the final sample of 200 points spread across the whole 
 - **Feature set A, Sentinel-2 seasonal (15 features):** median reflectance of B2, B3, B4, B8, B11 and B12 for January–March and August–September 2023, NDVI in each season, and the dry-minus-wet NDVI difference. Clouds masked with Cloud Score+.
 - **Feature set B, AlphaEarth embeddings (64 bands):** the 2023 annual layer of `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL`.
 
-![Run 7 sample and NDVI by class]label_check_run7.png
+![Run 7 sample and NDVI by class](label_check_run7.png)
 
 The points cover the scheme, the river corridors and the surrounding rainfed land. Irrigated points have a median January–March NDVI of 0.47 (range 0.18–0.71), not-irrigated points 0.16 (range −0.15 to 0.29). Fifteen irrigated points are below 0.30; no not-irrigated point is above it. Fourteen not-irrigated points form a tight group inside the scheme (8.418–8.450 °E, 11.643–11.668 °N), several with near-zero or negative NDVI, as for built-up land or water.
 
