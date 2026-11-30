@@ -13,8 +13,7 @@ No, not in this test. On the final sample of 200 points spread across the whole 
 - **Accuracy:** with a random forest, the embeddings reached a macro F1 of 0.945 (11 errors) against 0.940 for Sentinel-2 (12 errors). The two were right on different points almost equally often (6 vs 5; exact McNemar p = 1.0). With k-nearest neighbours and logistic regression, Sentinel-2 was slightly ahead (0.940 vs 0.935 and 0.930).
 - **Labels needed:** Sentinel-2 was ahead on average at every training size, most clearly with 5 points per class (0.926 vs 0.895; Sentinel-2 won 65% of the paired repeats, the embeddings 15%). From 10 to 80 points per class the two were close: Sentinel-2 ahead by 0.006–0.013 on average, with the repeats split evenly.
 - **The simplest method won:** one January–March NDVI threshold (0.225–0.238, chosen on the training folds) scored 0.965 with 7 errors, the best of all, though not significantly better than the embedding random forest (p = 0.39). This mostly reflects how the labels were made: from the same dry-season NDVI signal.
-- **Different mistakes:** the embeddings caught 3 irrigated fields that look dull in the January–March median (NDVI 0.18–0.23) and that Sentinel-2 missed. But 5 of their 6 false alarms fell on a group of not-irrigated points inside the scheme, where 53–96% of the embedding map within about 500 m is irrigated, against 9% around not-irrigated points on average. The embeddings appear to blend in their surroundings, as in run 6.
-- **Why run 6 came out differently:** labels version 12 replaced 35 of the 200 run-6 points, 34 of them irrigated. The irrigated points removed had a median January–March NDVI of 0.30 (53% below 0.30); those added, 0.51 (9% below 0.30). Sentinel-2's errors fell from 18 to 12 and the embeddings' rose from 10 to 11, so run 6's embedding lead (0.950 vs 0.910) appears to have come from those dull irrigated fields. With clearer irrigated labels, the lead disappeared.
+- **Different mistakes:** the embeddings caught 3 irrigated fields that look dull in the January–March median (NDVI 0.18–0.23) and that Sentinel-2 missed. But 5 of their 6 false alarms fell on a group of not-irrigated points inside the scheme, where 53–96% of the embedding map within about 500 m is irrigated, against 9% around not-irrigated points on average. The embeddings appear to blend in their surroundings.
 
 **In short:** the embeddings encode the dry-season greenness that irrigation mapping depends on (R² = 0.93 against January–March NDVI), but here they added no measurable accuracy over Sentinel-2. Whether they appeared to help depended on how the ambiguous fields were labelled.
 
@@ -27,7 +26,7 @@ No, not in this test. On the final sample of 200 points spread across the whole 
 - **Feature set A, Sentinel-2 seasonal (15 features):** median reflectance of B2, B3, B4, B8, B11 and B12 for January–March and August–September 2023, NDVI in each season, and the dry-minus-wet NDVI difference. Clouds masked with Cloud Score+.
 - **Feature set B, AlphaEarth embeddings (64 bands):** the 2023 annual layer of `GOOGLE/SATELLITE_EMBEDDING/V1/ANNUAL`.
 
-![Run 7 sample and NDVI by class](corrected/label_check_run7.png)
+![Run 7 sample and NDVI by class]label_check_run7.png
 
 The points cover the scheme, the river corridors and the surrounding rainfed land. Irrigated points have a median January–March NDVI of 0.47 (range 0.18–0.71), not-irrigated points 0.16 (range −0.15 to 0.29). Fifteen irrigated points are below 0.30; no not-irrigated point is above it. Fourteen not-irrigated points form a tight group inside the scheme (8.418–8.450 °E, 11.643–11.668 °N), several with near-zero or negative NDVI, as for built-up land or water.
 
@@ -36,7 +35,7 @@ The points cover the scheme, the river corridors and the surrounding rainfed lan
 - **Models:** random forest (300 trees), k-nearest neighbours (k = 5) and logistic regression, in scikit-learn.
 - **Spatial validation:** grid blocks of 0.02° (about 2.2 km), held out whole in 5-fold group cross-validation. The sample spans 158 blocks (median 1 point per block); the median distance from a point to its nearest neighbour is 1.8 km, and 5.5% of points are within 300 m of another.
 - **Learning curve:** random forest trained on 5, 10, 20, 40 and 80 points per class drawn from the training blocks, tested on held-out blocks, 20 repeats per size. Both feature sets get the same draws, so the repeats are paired.
-- **Checks** (`corrected/checks_run7.py`, run on the exported table): a random forest given only longitude and latitude; a single January–March NDVI threshold chosen on the training folds; Wilson 95% intervals; exact McNemar tests; and a ridge regression predicting seasonal NDVI from the embedding bands.
+- **Checks** (`checks_run7.py`): a random forest given only longitude and latitude; a single January–March NDVI threshold chosen on the training folds; Wilson 95% intervals; exact McNemar tests; and a ridge regression predicting seasonal NDVI from the embedding bands.
 
 ## Results
 
@@ -59,7 +58,7 @@ Spatial cross-validation, 200 points. A random guess scores about 0.50.
 - **Two doubtful labels:** two irrigated points (8.448 °E, 11.488 °N and 8.472 °E, 11.849 °N) were called not irrigated by every method. Both have a January–March NDVI of 0.18 and a wet-season peak, like rainfed fields. They may be labelling errors or crops grown outside January–March.
 - **Location:** coordinates alone score 0.730. With points spread over 158 blocks, this reflects real geography (irrigation is concentrated in the scheme and along the rivers) rather than a clustered sample.
 
-![Learning curve](corrected/learning_curve.png)
+![Learning curve](learning_curve.png)
 
 | Labelled points per class | 5 | 10 | 20 | 40 | 80 |
 | --- | --- | --- | --- | --- | --- |
@@ -72,17 +71,17 @@ With 5 points per class Sentinel-2 is clearly better; with more, the two are clo
 
 ## What the embeddings capture
 
-![Embeddings vs dry-season NDVI](corrected/embedding_ndvi_run7.png)
+![Embeddings vs dry-season NDVI](embedding_ndvi_run7.png)
 
 A ridge regression on the 64 embedding bands, validated on the same spatial blocks, predicts January–March NDVI with R² = 0.93, wet-season NDVI with R² = 0.60, and the dry-minus-wet difference with R² = 0.60. Within the irrigated class the dry-season R² is still 0.84, so the embeddings track how green a field is, not just its class (0.45 within the not-irrigated class, where the NDVI range is narrow). One band, A58, alone correlates with dry-season NDVI at |r| = 0.87. Irrigation mapping here rests on the dry-season signal, which the embeddings carry but do not improve on.
 
 ## Map
 
-![Irrigated cropland, AlphaEarth embeddings](corrected/map_alphaearth_run7.jpg)
+![Irrigated cropland, AlphaEarth embeddings](map_alphaearth_run7.jpg)
 
 Random forest on AlphaEarth embeddings, trained on the 200 points and applied to the whole box. Green = irrigated, grey = not irrigated. Both maps show the scheme in the centre, the river corridors to the north and north-east, and smaller irrigated strips along the rivers to the south and east.
 
-Comparison with the Sentinel-2 map (`corrected/map_sentinel2_run7.png`), on the 900 × 900 pixel exports (about 49 m per pixel):
+Comparison with the Sentinel-2 map (`map_sentinel2_run7.png`), on the 900 × 900 pixel exports (about 49 m per pixel):
 
 - **Irrigated share:** 14.2% of pixels (embeddings) vs 14.4% (Sentinel-2).
 - **Agreement:** 94.7% of pixels; the irrigated areas overlap with an intersection over union of 0.69.
@@ -124,39 +123,37 @@ The lesson of the seven runs: the answer to "do embeddings help?" changed with t
 
 ## What I would do next
 
-1. **Independent labels:** check the points on dated high-resolution imagery or against field surveys, starting with the 34 dull irrigated fields that changed between versions 10 and 12, and the two doubtful points above.
+1. **Independent labels:** check the points on dated high-resolution imagery or against field surveys.
 2. **A stronger baseline:** add monthly or dry-season-maximum NDVI to the Sentinel-2 features, and test whether a threshold still wins.
 3. **More points:** about 400 or more, to detect differences of a few points.
-4. **Transfer:** train on this area and test on a second scheme or year (`transfer_test_cell.py`; set `NDVI_THRESHOLD` to about 0.24 to match this run).
-5. **Context:** test whether embedding false alarms rise for isolated not-irrigated plots inside irrigated areas, as runs 6 and 7 both suggest.
+4. **Transfer:** train on this area and test on a second scheme or year (set `NDVI_THRESHOLD` to about 0.24 to match this run).
+5. **Context:** test whether embedding false alarms rise for isolated not-irrigated plots inside irrigated areas.
 6. **A third feature set:** TESSERA embeddings.
 
 ## How to run
 
-Open `kano_river_irrigation.ipynb` in Google Colab with an Earth Engine account. All steps after feature extraction can be rerun from `corrected/krip_labels_2023_v12.csv` without Earth Engine. `python corrected/checks_run7.py corrected/krip_labels_2023_v12.csv corrected/learning_curves.csv corrected` reproduces the checks and the two run-7 figures. Use scikit-learn 1.6: with 1.6.1 it reproduces the Colab results exactly, while newer versions assign blocks to folds differently.
+Open `kano_river_irrigation.ipynb` in Google Colab with an Earth Engine account. All steps after feature extraction can be rerun from `krip_labels_2023_v12.csv` without Earth Engine. `checks_run7.py krip_labels_2023_v12.csv learning_curves.csv` reproduces the checks and the two run-7 figures. Use scikit-learn 1.6: with 1.6.1 it reproduces the Colab results exactly, while newer versions assign blocks to folds differently.
 
 ## Files
 
 | File | Contents |
 | --- | --- |
 | `kano_river_irrigation.ipynb` | Full workflow |
-| `corrected/krip_labels_2023_v12.csv` | Features at the 200 run-7 points |
-| `corrected/results_spatial_cv.csv` | Run 7 results from Colab |
-| `corrected/checks_run7.py`, `corrected/checks_run7.csv` | Extra checks and their results |
-| `corrected/mcnemar_run7.csv` | Paired significance tests |
-| `corrected/errors_run7.csv` | Points misclassified by at least one method |
-| `corrected/learning_curves.csv`, `corrected/learning_curve.png` | Learning curve |
-| `corrected/learning_curve_paired_run7.csv` | Paired comparison of the learning-curve repeats |
-| `corrected/confusion_matrices.png` | Random forest confusion matrices |
-| `corrected/label_check_run7.png` | Run 7 sample layout and NDVI by class |
-| `corrected/embedding_ndvi_run7.png` | Dry-season NDVI predicted from the embeddings |
-| `corrected/map_alphaearth_run7.jpg`, `corrected/map_sentinel2_run7.png` | Classified maps |
-| `label_check.png`, `ndvi_examples.png` | Run 1 label check; example NDVI curves |
+| `krip_labels_2023_v12.csv` | Features at the 200 run-7 points |
+| `results_spatial_cv.csv` | Run 7 results from Colab |
+| `checks_run7.py`, `checks_run7.csv` | Extra checks and results |
+| `mcnemar_run7.csv` | Paired significance tests |
+| `errors_run7.csv` | Points misclassified by at least one method |
+| `learning_curves.csv`, `learning_curve.png` | Learning curve |
+| `learning_curve_paired_run7.csv` | Paired comparison of the learning-curve repeats |
+| `confusion_matrices.png` | Random forest confusion matrices |
+| `label_check_run7.png` | Run 7 sample layout and NDVI by class |
+| `embedding_ndvi_run7.png` | Dry-season NDVI predicted from the embeddings |
+| `map_alphaearth_run7.jpg`, `corrected/map_sentinel2_run7.png` | Classified maps |
 | `relabel_helper.js` | Code Editor script for labelling from NDVI time series |
-| `transfer_test_cell.py` | Notebook cell for the transfer test |
 
 ## Attribution
 
 The AlphaEarth Foundations Satellite Embedding dataset is produced by Google and Google DeepMind (CC-BY 4.0). Sentinel-2 data: Copernicus, European Union.
 
-Promise Adebayo, Erasmus Mundus SUSTAGRI, 2026.
+Promise Adebayo, 2026.
