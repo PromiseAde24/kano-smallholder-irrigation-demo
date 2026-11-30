@@ -1,0 +1,6 @@
+A,B,Right only with A,Right only with B,p (exact)
+AlphaEarth embeddings / Random forest,Sentinel-2 seasonal / Random forest,6,5,1.0
+AlphaEarth embeddings / k-nearest neighbours,Sentinel-2 seasonal / k-nearest neighbours,7,8,1.0
+AlphaEarth embeddings / Logistic regression,Sentinel-2 seasonal / Logistic regression,4,6,0.754
+AlphaEarth embeddings / Random forest,NDVI threshold / -,4,8,0.388
+Sentinel-2 seasonal / Random forest,NDVI threshold / -,0,5,0.062
